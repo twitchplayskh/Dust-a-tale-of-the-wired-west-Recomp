@@ -278,6 +278,9 @@ struct Launcher {
             !std::filesystem::is_directory(std::filesystem::path(folder) / L"DATA"))
             throw std::runtime_error(
                 "Choose the original game installation folder containing MOVIES and DATA.");
+        if (!std::filesystem::is_regular_file(executable))
+            throw std::runtime_error(
+                "Keep dust_game.exe in the same folder as dust_launcher.exe, then try again.");
         auto index = SendMessageW(resolution, CB_GETCURSEL, 0, 0);
         if (index < 0 || size_t(index) >= sizes.size())
             throw std::runtime_error("Select a resolution.");
@@ -320,7 +323,8 @@ struct Launcher {
                             CREATE_NO_WINDOW, nullptr,
                             executable.parent_path().c_str(), &startup, &process))
             throw std::runtime_error(
-                "Cannot start dust_game.exe. Build the Release executables first.");
+                "Cannot start dust_game.exe. Check that both application files are together "
+                "and that Windows allows them to run.");
         CloseHandle(process.hThread);
         child = process.hProcess;
         launched = true;

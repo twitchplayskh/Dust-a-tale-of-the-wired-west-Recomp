@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-01 — update
+
+Check for the game executable before saving launcher settings. If dust_game.exe is missing, explain that both application files must stay together. Verified settings preservation and normal launcher-to-game startup in Debug; no release build.
+
 ## 2026-11-13 — update
 
 Reject original game folders missing DATA or MOVIES before saving launcher settings or starting the game. Verified both incomplete folder cases and successful startup with the original files. Source only; no release build.
